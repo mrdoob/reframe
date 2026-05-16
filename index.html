@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Reframe</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main>
+    <section id="stage">
+      <div id="canvas-wrap">
+        <canvas id="preview" width="1080" height="1080"></canvas>
+        <div id="drop-hint">
+          <p>Drop a video here</p>
+          <p class="sub">or click to choose · drop an image to set the background</p>
+        </div>
+      </div>
+      <input id="file" type="file" accept="video/*" hidden />
+    </section>
+
+    <aside id="panel">
+      <header>
+        <h1>Reframe</h1>
+        <p id="filename">No video loaded</p>
+      </header>
+
+      <fieldset>
+        <legend>Viewport</legend>
+        <label>Size
+          <select id="viewport">
+            <option value="720">720 × 720</option>
+            <option value="1080" selected>1080 × 1080</option>
+            <option value="1440">1440 × 1440</option>
+            <option value="2160">2160 × 2160</option>
+          </select>
+        </label>
+        <label>Background color
+          <input id="bg" type="color" value="#333333" />
+        </label>
+        <label>Background image
+          <span class="row">
+            <button id="bg-image-btn" type="button" class="secondary">Choose…</button>
+            <button id="bg-image-clear" type="button" class="secondary" hidden>Remove</button>
+          </span>
+          <span class="hint" id="bg-image-name">None</span>
+          <input id="bg-image-input" type="file" accept="image/*" hidden />
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Video</legend>
+        <label>Inset <span class="val" id="inset-val">80 px</span>
+          <input id="inset" type="range" min="0" max="400" value="80" />
+        </label>
+        <label>Corner radius <span class="val" id="radius-val">32 px</span>
+          <input id="radius" type="range" min="0" max="200" value="32" />
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Border</legend>
+        <label>Width <span class="val" id="bw-val">4 px</span>
+          <input id="bw" type="range" min="0" max="60" value="4" />
+        </label>
+        <label>Color
+          <input id="bc" type="color" value="#000000" />
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Shadow</legend>
+        <label>Blur <span class="val" id="sblur-val">40 px</span>
+          <input id="sblur" type="range" min="0" max="200" value="40" />
+        </label>
+        <label>Offset Y <span class="val" id="soy-val">20 px</span>
+          <input id="soy" type="range" min="-100" max="100" value="20" />
+        </label>
+        <label>Offset X <span class="val" id="sox-val">0 px</span>
+          <input id="sox" type="range" min="-100" max="100" value="0" />
+        </label>
+        <label>Opacity <span class="val" id="sop-val">50%</span>
+          <input id="sop" type="range" min="0" max="100" value="50" />
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Export</legend>
+        <button id="export" type="button" disabled>Export MP4</button>
+        <div id="progress" hidden>
+          <div id="bar"><div id="bar-fill"></div></div>
+          <p id="progress-text"></p>
+        </div>
+      </fieldset>
+    </aside>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
